@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รับสมัครอบรม: AI สำหรับการสอนและดิจิทัลคอนเทนต์</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        tech: {
+                            dark: '#0f172a',
+                            panel: '#1e293b',
+                            primary: '#06b6d4', // Cyan
+                            secondary: '#3b82f6', // Blue
+                            accent: '#8b5cf6', // Purple
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glow-text {
+            text-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #06b6d4, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4; 
+        }
+    </style>
+</head>
+<body class="antialiased font-sans flex flex-col min-h-screen">
+
+    <!-- Background decorative elements -->
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-tech-primary rounded-full mix-blend-screen filter blur-[120px] opacity-20"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-tech-accent rounded-full mix-blend-screen filter blur-[120px] opacity-20"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-panel border-b-0 transition-all duration-300 shadow-lg" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <img src="https://drive.google.com/uc?export=view&id=1AV67IDrL26WCIW2wadfOe7kf460yDghz" alt="สกร.มหาสารคาม" class="h-10 w-10 md:h-12 md:w-12 object-contain bg-white rounded-full p-0.5">
+                    <span class="font-bold text-sm md:text-lg lg:text-xl tracking-wide leading-tight">
+                        สำนักงาน สกร.<br class="block sm:hidden">ประจำจังหวัดมหาสารคาม
+                    </span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="hover:text-tech-primary transition-colors">หน้าแรก</a>
+                    <a href="#about" class="hover:text-tech-primary transition-colors">หลักสูตร</a>
+                    <a href="#schedule" class="hover:text-tech-primary transition-colors">ตารางอบรม</a>
+                </div>
+                <div class="hidden md:block">
+                    <a href="#register" class="bg-gradient-to-r from-tech-primary to-tech-secondary hover:from-tech-secondary hover:to-tech-primary text-white px-6 py-2 rounded-full font-medium transition-all shadow-[0_0_15px_rgba(6,182,212,0.5)] hover:shadow-[0_0_25px_rgba(6,182,212,0.8)]">
+                        สมัครเข้าร่วม
+                    </a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-tech-primary focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-panel border-t border-gray-700">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 rounded-md hover:bg-tech-panel hover:text-tech-primary">หน้าแรก</a>
+                <a href="#about" class="block px-3 py-2 rounded-md hover:bg-tech-panel hover:text-tech-primary">หลักสูตร</a>
+                <a href="#schedule" class="block px-3 py-2 rounded-md hover:bg-tech-panel hover:text-tech-primary">ตารางอบรม</a>
+                <a href="#register" class="block px-3 py-2 rounded-md bg-tech-primary text-center mt-4">สมัครเข้าร่วม</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-12">
+        <div class="flex-1 text-center lg:text-left">
+            <div class="inline-block px-4 py-1 rounded-full bg-tech-primary/10 border border-tech-primary/30 text-tech-primary text-sm font-semibold mb-4">
+                <i class="fas fa-rocket mr-2"></i> หลักสูตรระดับกลาง (20 ชั่วโมง)
+            </div>
+            <p class="text-tech-primary/90 text-sm md:text-base font-medium mb-4 leading-relaxed">
+                หลักสูตรการพัฒนาข้าราชการครูและบุคลากรทางการศึกษา สายงานการสอน ประจำปีงบประมาณ พ.ศ.2569<br class="hidden xl:block">
+                สำนักงานส่งเสริมการเรียนรู้ประจำจังหวัดมหาสารคาม
+            </p>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                การออกแบบสื่อการสอนภาษาและ<br class="hidden lg:block"/>
+                <span class="gradient-text glow-text">สร้างสรรค์ดิจิทัลคอนเทนต์</span><br/>
+                ด้วยปัญญาประดิษฐ์ (AI)
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl mb-8 max-w-2xl mx-auto lg:mx-0">
+                ยกระดับทักษะครู สกร. สู่ยุคดิจิทัล เรียนรู้การใช้ AI พัฒนาทักษะภาษาอังกฤษ สร้างสื่อการสอนที่โดดเด่น และนวัตกรรมห้องเรียนอัจฉริยะ
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                <a href="#register" class="bg-gradient-to-r from-tech-primary to-tech-secondary text-white px-8 py-4 rounded-full font-bold text-lg transition-all transform hover:scale-105 shadow-[0_0_20px_rgba(6,182,212,0.4)] hover:shadow-[0_0_30px_rgba(6,182,212,0.6)] text-center">
+                    ลงทะเบียนด่วน
+                </a>
+                <a href="#about" class="px-8 py-4 rounded-full font-bold text-lg border border-gray-600 hover:border-tech-primary hover:text-tech-primary transition-all text-center glass-panel">
+                    ดูรายละเอียด
+                </a>
+            </div>
+        </div>
+        
+        <!-- Hero Graphic (Abstract AI/Tech composition) -->
+        <div class="flex-1 relative w-full max-w-md lg:max-w-full">
+            <div class="relative w-full aspect-square rounded-2xl glass-panel flex items-center justify-center p-8 border border-tech-primary/30 overflow-hidden group">
+                <div class="absolute inset-0 bg-gradient-to-br from-tech-primary/10 to-tech-accent/10 opacity-50 group-hover:opacity-100 transition-opacity duration-500"></div>
+                
+                <!-- Center Glowing Brain -->
+                <div class="relative z-10 w-48 h-48 rounded-full bg-tech-panel flex items-center justify-center shadow-[0_0_50px_rgba(6,182,212,0.3)] border border-tech-primary/50 group-hover:scale-105 transition-transform duration-500">
+                    <i class="fas fa-brain text-7xl gradient-text"></i>
+                </div>
+
+                <!-- Orbiting Elements -->
+                <div class="absolute w-full h-full animate-[spin_10s_linear_infinite]">
+                    <div class="absolute top-10 left-1/2 -translate-x-1/2 w-12 h-12 bg-tech-panel rounded-full flex items-center justify-center border border-tech-secondary/50 shadow-[0_0_15px_rgba(59,130,246,0.5)]">
+                        <i class="fas fa-language text-tech-secondary text-xl"></i>
+                    </div>
+                </div>
+                <div class="absolute w-full h-full animate-[spin_15s_linear_infinite_reverse]">
+                    <div class="absolute bottom-16 right-10 w-14 h-14 bg-tech-panel rounded-full flex items-center justify-center border border-tech-primary/50 shadow-[0_0_15px_rgba(6,182,212,0.5)]">
+                        <i class="fas fa-image text-tech-primary text-xl"></i>
+                    </div>
+                </div>
+                <div class="absolute w-full h-full animate-[spin_12s_linear_infinite]">
+                    <div class="absolute bottom-16 left-10 w-12 h-12 bg-tech-panel rounded-full flex items-center justify-center border border-tech-accent/50 shadow-[0_0_15px_rgba(139,92,246,0.5)]">
+                        <i class="fas fa-chalkboard-teacher text-tech-accent text-xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Overview -->
+    <section class="py-12 bg-tech-panel/50 border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="flex items-center gap-4 p-4">
+                    <div class="w-14 h-14 rounded-full bg-tech-primary/20 flex items-center justify-center text-tech-primary text-2xl">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl">กลุ่มเป้าหมาย</h3>
+                        <p class="text-gray-400">บุคลากร สกร. ไม่เกิน 100 คน/กลุ่ม</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 p-4">
+                    <div class="w-14 h-14 rounded-full bg-tech-secondary/20 flex items-center justify-center text-tech-secondary text-2xl">
+                        <i class="fas fa-chalkboard-user"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl">การดูแลอย่างใกล้ชิด</h3>
+                        <p class="text-gray-400">วิทยากร 4 คน (สัดส่วน 1:25)</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 p-4">
+                    <div class="w-14 h-14 rounded-full bg-tech-accent/20 flex items-center justify-center text-tech-accent text-2xl">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-xl">วัตถุประสงค์</h3>
+                        <p class="text-gray-400">พัฒนาความรู้ ทักษะ และเจตคติ (AI Ethics)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculum Modules -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">โครงสร้างเนื้อหาหลักสูตร <span class="text-tech-primary">(4 แผน)</span></h2>
+            <p class="text-gray-400 max-w-2xl mx-auto">พัฒนาทักษะแบบบูรณาการตั้งแต่พื้นฐานไปจนถึงการสร้างสรรค์ผลงานจริง</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Plan 1 -->
+            <div class="glass-panel p-6 rounded-2xl border border-gray-700 hover:border-tech-primary transition-all group hover:-translate-y-2">
+                <div class="w-12 h-12 rounded-lg bg-tech-panel border border-tech-primary flex items-center justify-center text-tech-primary text-xl mb-4 group-hover:scale-110 transition-transform">
+                    1
+                </div>
+                <h3 class="text-xl font-bold mb-2">Generative AI + Prompt Engineering</h3>
+                <p class="text-gray-400 text-sm mb-4">เข้าใจหลักการทำงานของ AI และศิลปะการสั่งการ (Prompting) เพื่อผลลัพธ์ที่ตรงใจ</p>
+                <div class="mt-auto inline-flex items-center text-tech-primary text-sm font-semibold bg-tech-primary/10 px-3 py-1 rounded-full">
+                    <i class="far fa-clock mr-2"></i> 3 ชั่วโมง
+                </div>
+            </div>
+
+            <!-- Plan 2 -->
+            <div class="glass-panel p-6 rounded-2xl border border-gray-700 hover:border-tech-secondary transition-all group hover:-translate-y-2">
+                <div class="w-12 h-12 rounded-lg bg-tech-panel border border-tech-secondary flex items-center justify-center text-tech-secondary text-xl mb-4 group-hover:scale-110 transition-transform">
+                    2
+                </div>
+                <h3 class="text-xl font-bold mb-2">AI พัฒนาทักษะภาษาอังกฤษ + สื่อการสอน</h3>
+                <p class="text-gray-400 text-sm mb-4">ใช้ AI เป็นผู้ช่วยส่วนตัวในการฝึกภาษา และประยุกต์ใช้สร้างบทเรียนที่น่าสนใจ</p>
+                <div class="mt-auto inline-flex items-center text-tech-secondary text-sm font-semibold bg-tech-secondary/10 px-3 py-1 rounded-full">
+                    <i class="far fa-clock mr-2"></i> 3 ชั่วโมง
+                </div>
+            </div>
+
+            <!-- Plan 3 -->
+            <div class="glass-panel p-6 rounded-2xl border border-gray-700 hover:border-tech-accent transition-all group hover:-translate-y-2">
+                <div class="w-12 h-12 rounded-lg bg-tech-panel border border-tech-accent flex items-center justify-center text-tech-accent text-xl mb-4 group-hover:scale-110 transition-transform">
+                    3
+                </div>
+                <h3 class="text-xl font-bold mb-2">AI Image Gen + Presentation</h3>
+                <p class="text-gray-400 text-sm mb-4">สร้างภาพประกอบสื่อการสอนและงานนำเสนอสุดล้ำด้วยเทคโนโลยี Image Generation</p>
+                <div class="mt-auto inline-flex items-center text-tech-accent text-sm font-semibold bg-tech-accent/10 px-3 py-1 rounded-full">
+                    <i class="far fa-clock mr-2"></i> 3 ชั่วโมง
+                </div>
+            </div>
+
+            <!-- Plan 4 -->
+            <div class="glass-panel p-6 rounded-2xl border border-gray-700 hover:border-white transition-all group hover:-translate-y-2">
+                <div class="w-12 h-12 rounded-lg bg-tech-panel border border-gray-400 flex items-center justify-center text-white text-xl mb-4 group-hover:scale-110 transition-transform">
+                    4
+                </div>
+                <h3 class="text-xl font-bold mb-2">สร้างสรรค์สื่อดิจิทัลและนวัตกรรมการสอน</h3>
+                <p class="text-gray-400 text-sm mb-4">บูรณาการความรู้ทั้งหมดเพื่อสร้างชิ้นงานนวัตกรรม และเตรียมพร้อมสู่ห้องเรียนอัจฉริยะ</p>
+                <div class="mt-auto inline-flex items-center text-gray-300 text-sm font-semibold bg-gray-700 px-3 py-1 rounded-full">
+                    <i class="far fa-clock mr-2"></i> 3 ชั่วโมง
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section id="schedule" class="py-20 relative">
+        <div class="absolute inset-0 bg-tech-panel/30 -z-10"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">ตารางการอบรม <span class="text-tech-secondary">(2 วัน)</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">เข้มข้น ครบถ้วน ลงมือปฏิบัติจริง</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Day 1 -->
+                <div class="glass-panel rounded-3xl p-8 relative overflow-hidden border border-tech-primary/30">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-tech-primary/10 rounded-bl-full"></div>
+                    <div class="flex items-center gap-4 mb-6 relative z-10">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-tech-primary to-blue-600 flex items-center justify-center text-white text-2xl font-bold shadow-lg shadow-tech-primary/30">
+                            D1
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white">วันที่ 1</h3>
+                            <p class="text-tech-primary font-medium">Foundation & Language Content</p>
+                        </div>
+                    </div>
+                    
+                    <ul class="space-y-4 relative z-10">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-tech-primary mt-1 mr-3"></i>
+                            <div>
+                                <span class="font-semibold text-white block">AI Disruption</span>
+                                <span class="text-gray-400 text-sm">ทำความเข้าใจการเปลี่ยนแปลงและผลกระทบของ AI</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-tech-primary mt-1 mr-3"></i>
+                            <div>
+                                <span class="font-semibold text-white block">Art of Prompting</span>
+                                <span class="text-gray-400 text-sm">ศิลปะการเขียนคำสั่งให้ได้ผลลัพธ์ที่ทรงประสิทธิภาพ</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-tech-primary mt-1 mr-3"></i>
+                            <div>
+                                <span class="font-semibold text-white block">AI for English Skills</span>
+                                <span class="text-gray-400 text-sm">ใช้ AI ในการพัฒนาและฝึกฝนทักษะภาษาอังกฤษ</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-tech-primary mt-1 mr-3"></i>
+                            <div>
+                                <span class="font-semibold text-white block">Creating English Content</span>
+                                <span class="text-gray-400 text-sm">ลงมือสร้างสรรค์เนื้อหาและสื่อภาษาอังกฤษ</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Day 2 -->
+                <div class="glass-panel rounded-3xl p-8 relative overflow-hidden border border-tech-accent/30">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-tech-accent/10 rounded-bl-full"></div>
+                    <div class="flex items-center gap-4 mb-6 relative z-10">
+                        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-tech-accent to-purple-800 flex items-center justify-center text-white text-2xl font-bold shadow-lg shadow-tech-accent/30">
+                            D2
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-white">วันที่ 2</h3>
+                            <p class="text-tech-accent font-medium">Creation & Smart Classroom</p>
+                        </div>
+                    </div>
+                    
+                    <ul class="space-y-4 relative z-10">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-tech-accent mt-1 mr-3"></i>
+                            <div>
+                                <span class="font-semibold text-white block">AI for Lesson Planning</span>
+                                <span class="text-gray-400 text-sm">การใช้ AI ช่วยออกแบบและวางแผนการจัดการเรียนรู้ (TPACK)</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-tech-accent mt-1 mr-3"></i>
+                            <div>
+                                <span class="font-semibold text-white block">AI for Media Creation</span>
+                                <span class="text-gray-400 text-sm">สร้างสื่อภาพ เสียง วิดีโอ และ Presentation</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-tech-accent mt-1 mr-3"></i>
+                            <div>
+                                <span class="font-semibold text-white block">My Smart Classroom</span>
+                                <span class="text-gray-400 text-sm">ออกแบบห้องเรียนแห่งอนาคต</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-tech-accent mt-1 mr-3"></i>
+                            <div>
+                                <span class="font-semibold text-white block">Show & Share + Post-test</span>
+                                <span class="text-gray-400 text-sm">นำเสนอผลงาน แลกเปลี่ยนเรียนรู้ และทดสอบหลังเรียน</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Evaluation & Follow up -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            
+            <!-- Criteria -->
+            <div>
+                <h3 class="text-2xl font-bold mb-6 flex items-center"><i class="fas fa-trophy text-yellow-400 mr-3"></i> เกณฑ์การผ่านหลักสูตร</h3>
+                <div class="space-y-4">
+                    <div class="glass-panel p-4 rounded-xl flex items-center border border-gray-700">
+                        <div class="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center text-xl mr-4 text-tech-primary"><i class="fas fa-user-check"></i></div>
+                        <div>
+                            <p class="font-bold">เข้าร่วมกิจกรรมไม่น้อยกว่า 80%</p>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-4 rounded-xl flex items-center border border-gray-700">
+                        <div class="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center text-xl mr-4 text-tech-secondary"><i class="fas fa-file-signature"></i></div>
+                        <div>
+                            <p class="font-bold">คะแนนทดสอบ Post-test ≥ 80%</p>
+                        </div>
+                    </div>
+                    <div class="glass-panel p-4 rounded-xl flex items-center border border-gray-700">
+                        <div class="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center text-xl mr-4 text-tech-accent"><i class="fas fa-photo-film"></i></div>
+                        <div>
+                            <p class="font-bold">ผลิตชิ้นงานสื่อการสอนด้วย AI อย่างน้อย 1 ชิ้น</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Follow up -->
+            <div class="glass-panel p-8 rounded-3xl border border-tech-primary/20 relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl"><i class="fas fa-chart-line"></i></div>
+                <h3 class="text-2xl font-bold mb-6 relative z-10 flex items-center"><i class="fas fa-route text-tech-primary mr-3"></i> การติดตามผลหลังอบรม</h3>
+                
+                <div class="relative border-l-2 border-tech-primary/50 ml-3 space-y-8 py-2 z-10">
+                    <div class="relative pl-6">
+                        <div class="absolute w-4 h-4 bg-tech-primary rounded-full -left-[9px] top-1 shadow-[0_0_10px_#06b6d4]"></div>
+                        <h4 class="font-bold text-lg text-white">ระยะที่ 1 (ภายใน 1 เดือน)</h4>
+                        <p class="text-gray-400 mt-1">ส่งแผนการสอนที่บูรณาการเทคโนโลยี AI ผ่านระบบ Google Classroom / Line Group</p>
+                    </div>
+                    <div class="relative pl-6">
+                        <div class="absolute w-4 h-4 bg-tech-accent rounded-full -left-[9px] top-1 shadow-[0_0_10px_#8b5cf6]"></div>
+                        <h4 class="font-bold text-lg text-white">ระยะที่ 2 (สิ้นภาคเรียน)</h4>
+                        <p class="text-gray-400 mt-1">การนิเทศแบบผสมผสาน (Blended) และจัดนิทรรศการออนไลน์ Show & Share</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Registration Form -->
+    <section id="register" class="py-20 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-tech-panel/80 -z-10"></div>
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-panel rounded-3xl p-8 md:p-12 border border-tech-primary/50 shadow-[0_0_30px_rgba(6,182,212,0.15)]">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold mb-2">ลงทะเบียนเข้าร่วมอบรม</h2>
+                    <p class="text-gray-400">กรอกข้อมูลของท่านเพื่อสำรองที่นั่ง (รับจำนวนจำกัด 100 ท่าน/กลุ่ม)</p>
+                </div>
+
+                <form id="registrationForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Name -->
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-gray-300">ชื่อ - นามสกุล <span class="text-red-400">*</span></label>
+                            <input type="text" required class="w-full bg-tech-dark border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-tech-primary focus:ring-1 focus:ring-tech-primary transition-colors" placeholder="นาย / นาง / นางสาว">
+                        </div>
+                        <!-- ID Card (or Teacher ID) -->
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-gray-300">รหัสบัตรประชาชน / เลขประจำตัว <span class="text-red-400">*</span></label>
+                            <input type="text" required class="w-full bg-tech-dark border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-tech-primary focus:ring-1 focus:ring-tech-primary transition-colors" placeholder="ระบุเลข 13 หลัก">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Phone -->
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-gray-300">เบอร์โทรศัพท์ <span class="text-red-400">*</span></label>
+                            <input type="tel" required class="w-full bg-tech-dark border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-tech-primary focus:ring-1 focus:ring-tech-primary transition-colors" placeholder="08X-XXX-XXXX">
+                        </div>
+                        <!-- Email -->
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-gray-300">อีเมล (Email) <span class="text-red-400">*</span></label>
+                            <input type="email" required class="w-full bg-tech-dark border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-tech-primary focus:ring-1 focus:ring-tech-primary transition-colors" placeholder="example@email.com">
+                        </div>
+                    </div>
+
+                    <!-- Organization -->
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-gray-300">หน่วยงาน / สกร.อำเภอ <span class="text-red-400">*</span></label>
+                        <input type="text" required class="w-full bg-tech-dark border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-tech-primary focus:ring-1 focus:ring-tech-primary transition-colors" placeholder="ระบุสังกัดของท่าน">
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="w-full bg-gradient-to-r from-tech-primary to-tech-secondary hover:from-tech-secondary hover:to-tech-primary text-white font-bold text-lg py-4 rounded-xl transition-all shadow-[0_0_15px_rgba(6,182,212,0.4)] mt-4">
+                        ยืนยันการลงทะเบียน <i class="fas fa-paper-plane ml-2"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-tech-dark border-t border-gray-800 py-10 mt-auto text-center md:text-left">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-3">
+                <img src="https://drive.google.com/uc?export=view&id=1AV67IDrL26WCIW2wadfOe7kf460yDghz" alt="สกร.มหาสารคาม" class="h-8 w-8 object-contain bg-white rounded-full p-0.5">
+                <span class="font-bold text-lg">สกร.มหาสารคาม</span>
+            </div>
+            <div class="text-gray-500 text-sm">
+                &copy; 2026 หลักสูตรการออกแบบสื่อการสอนและดิจิทัลคอนเทนต์ด้วย AI.<br class="block md:hidden"> สำนักงานส่งเสริมการเรียนรู้ประจำจังหวัดมหาสารคาม
+            </div>
+            <div class="flex gap-4 text-gray-400">
+                <a href="#" class="hover:text-tech-primary text-xl transition-colors"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="hover:text-tech-secondary text-xl transition-colors"><i class="fab fa-line"></i></a>
+                <a href="#" class="hover:text-white text-xl transition-colors"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Message Modal (แทนการใช้ alert) -->
+    <div id="successModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/60 backdrop-blur-sm">
+        <div class="bg-tech-panel border border-tech-primary/50 p-8 rounded-2xl max-w-md w-full mx-4 text-center transform scale-95 opacity-0 transition-all duration-300" id="modalContent">
+            <div class="w-20 h-20 bg-green-500/20 text-green-400 rounded-full flex items-center justify-center text-4xl mx-auto mb-6">
+                <i class="fas fa-check"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-2">ลงทะเบียนสำเร็จ!</h3>
+            <p class="text-gray-400 mb-8">ระบบได้รับข้อมูลการสมัครของท่านเรียบร้อยแล้ว ทีมงานจะติดต่อกลับผ่านอีเมลหรือเบอร์โทรศัพท์ที่ระบุไว้</p>
+            <button onclick="closeModal()" class="bg-tech-primary hover:bg-cyan-500 text-tech-dark font-bold py-2 px-8 rounded-xl transition-colors">
+                ตกลง
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Navbar blur effect on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 10) {
+                nav.classList.add('bg-tech-dark/80');
+                nav.classList.remove('border-transparent');
+            } else {
+                nav.classList.remove('bg-tech-dark/80');
+            }
+        });
+
+        // Form submission handling (Mocking success)
+        const form = document.getElementById('registrationForm');
+        const modal = document.getElementById('successModal');
+        const modalContent = document.getElementById('modalContent');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault(); // ป้องกันการรีเฟรชหน้า
+            
+            // แสดง Modal
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            // Effect เฟดอิน
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+
+            // ล้างข้อมูลฟอร์ม
+            form.reset();
+        });
+
+        function closeModal() {
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+    </script>
+</body>
+</html>
